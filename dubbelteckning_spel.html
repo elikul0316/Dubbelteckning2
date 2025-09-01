@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang='sv'>
+<head>
+    <meta charset='UTF-8'>
+    <title>Dubbelteckningsträning</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 20px; }
+        .question { font-size: 24px; margin: 20px; }
+        .options button { font-size: 20px; margin: 10px; padding: 10px 20px; }
+        .feedback { font-size: 20px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Öva på dubbelteckning!</h1>
+    <div class='question' id='question'></div>
+    <div class='options'>
+        <button onclick='checkAnswer(this)' id='option1'></button>
+        <button onclick='checkAnswer(this)' id='option2'></button>
+    </div>
+    <div class='feedback' id='feedback'></div>
+
+    <script>
+        const questions = [
+            { word: "ba_", correct: "b", options: ["b", "bb"] },
+            { word: "ko_", correct: "m", options: ["m", "mm"] },
+            { word: "so_", correct: "l", options: ["l", "ll"] },
+            { word: "hu_", correct: "s", options: ["s", "ss"] },
+            { word: "fi_", correct: "k", options: ["k", "kk"] }
+        ];
+
+        let current = 0;
+
+        function loadQuestion() {
+            const q = questions[current];
+            document.getElementById('question').innerText = `Vad är rätt stavning: ${q.word} ?`;
+            document.getElementById('option1').innerText = q.word.replace('_', q.options[0]);
+            document.getElementById('option2').innerText = q.word.replace('_', q.options[1]);
+            document.getElementById('feedback').innerText = "";
+        }
+
+        function checkAnswer(button) {
+            const answer = button.innerText;
+            const correctAnswer = questions[current].word.replace('_', questions[current].correct + questions[current].correct);
+            if (answer === correctAnswer) {
+                document.getElementById('feedback').innerText = "Rätt svar! Bra jobbat!";
+            } else {
+                document.getElementById('feedback').innerText = "Fel svar. Försök igen!";
+            }
+            current = (current + 1) % questions.length;
+            setTimeout(loadQuestion, 2000);
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>
